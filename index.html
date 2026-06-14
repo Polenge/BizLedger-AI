@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizLedger AI - OPay Business Brain Demo</title>
+  <style>
+    :root {
+      --opay-green: #00b87c;
+      --opay-dark: #042b2b;
+      --opay-light: #f4fbf8;
+      --opay-accent: #00d693;
+      --text-main: #0b1f1f;
+      --text-muted: #607a7a;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.08);
+      --shadow-elevated: 0 28px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #00b87c22, transparent 60%),
+                  radial-gradient(circle at bottom, #021818, #000000);
+      color: var(--text-main);
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 1200px;
+      padding: 32px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    @media (max-width: 900px) {
+      .frame {
+        grid-template-columns: 1fr;
+        padding: 24px 16px 40px;
+      }
+    }
+
+    .hero-copy {
+      padding: 20px 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #02201c, #06352c);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #e7fffa;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--opay-accent);
+      box-shadow: 0 0 0 6px rgba(0, 184, 124, 0.3);
+    }
+
+    h1 {
+      font-size: clamp(32px, 4vw, 40px);
+      line-height: 1.05;
+      margin: 18px 0 12px;
+    }
+
+    h1 span {
+      color: var(--opay-accent);
+    }
+
+    .hero-lede {
+      max-width: 460px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #d4f5eb;
+      margin-bottom: 18px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      color: #e6fffa;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(135deg, rgba(2, 34, 30, 0.9), rgba(0, 57, 41, 0.8));
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--opay-accent);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    /* .btn-primary {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--opay-green), var(--opay-accent));
+      color: #02110f;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 16px 40px rgba(0, 214, 147, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    } */
+    .btn-primary {
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        outline: none;
+        cursor: pointer;
+        padding: 11px 20px;
+        border-radius: 999px;
+        background: transparent;           
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: none; 
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    /* .btn-ghost {
+      border-radius: 999px;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(2, 32, 28, 0.8);
+      color: #dffdf4;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(4, 54, 46, 0.9);
+      border-color: rgba(255, 255, 255, 0.3);
+    } */
+
+    .btn-ghost {
+  border-radius: 999px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;             /* no fill */
+  color: #dffdf4;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-ghost:hover {
+  transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: var(--shadow-elevated);
+}
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #c2efe2;
+    }
+
+    .hero-metric {
+      min-width: 120px;
+    }
+
+    .hero-metric strong {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Phone shell */
+    .phone-shell {
+      justify-self: flex-end;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 40px;
+      padding: 12px 10px;
+      background: radial-gradient(circle at top, rgba(0, 214, 147, 0.12), rgba(0,0,0,0.9));
+      box-shadow: 0 32px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    @media (max-width: 900px) {
+      .phone-shell {
+        justify-self: center;
+      }
+    }
+
+    .notch {
+      width: 40%;
+      height: 16px;
+      background: #060909;
+      border-radius: 0 0 16px 16px;
+      margin: 0 auto 6px;
+    }
+
+    .phone-inner {
+      background: var(--opay-light);
+      border-radius: 32px;
+      padding: 14px 12px 16px;
+      box-shadow: var(--shadow-soft);
+      height: 620px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .status-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .status-pill span {
+      font-size: 11px;
+      color: var(--text-main);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--opay-green);
+      box-shadow: 0 0 0 4px rgba(0, 184, 124, 0.25);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: radial-gradient(circle at top left, var(--opay-accent), var(--opay-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #001715;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(0, 184, 124, 0.45);
+    }
+
+    .app-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .app-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0b4242, #031717);
+      color: #e7fffa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 4px;
+      border-radius: 999px;
+      background: #e0f3ec;
+      margin-bottom: 10px;
+      gap: 3px;
+      font-size: 11px;
+    }
+
+    .segmented button {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .segmented button.active {
+      background: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 6px 10px rgba(0,0,0,0.06);
+      font-weight: 600;
+    }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+    }
+
+    .scroll-area::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: #cce4db;
+      border-radius: 999px;
+    }
+
+    .card-balance {
+      background: linear-gradient(135deg, #042b2b, #0b5b4e);
+      color: #e7fffa;
+      border-radius: 18px;
+      padding: 10px 12px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-balance-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .badge-outline {
+      border-radius: 999px;
+      border: 1px solid rgba(231, 255, 250, 0.6);
+      padding: 2px 8px;
+      font-size: 10px;
+    }
+
+    .card-balance-amount {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .card-balance-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.2);
+      font-size: 10px;
+    }
+
+    .stat-pill span {
+      color: #8ff8cf;
+      font-weight: 600;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 2px 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .section-title strong {
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    .transaction-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 8px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e5f1ec;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .tx-item:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+      border-color: #c5e1d7;
+    }
+
+    .tx-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .tx-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      background: #e0f4ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #054039;
+    }
+
+    .tx-text strong {
+      font-size: 12px;
+      display: block;
+    }
+
+    .tx-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .tx-amount {
+      text-align: right;
+      font-size: 11px;
+    }
+
+    .tx-amount .value {
+      font-weight: 600;
+      color: #043d36;
+    }
+
+    .tx-amount .tag {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      background: #e2f6ef;
+      color: #0a5144;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .toolbar button {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 7px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #d6e6df;
+      color: #06433a;
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.12s ease;
+    }
+
+    .toolbar button:hover {
+      background: #f3fbf8;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+    }
+
+    .toolbar button.primary {
+      background: linear-gradient(135deg, var(--opay-green), var(--opay-accent));
+      border-color: transparent;
+      color: #022019;
+      font-weight: 600;
+    }
+
+    .toolbar button.primary:hover {
+      box-shadow: 0 12px 30px rgba(0, 184, 124, 0.4);
+    }
+
+    /* Chat bot */
+    .chat-card {
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 8px 8px 10px;
+      border: 1px solid #dceae4;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .chat-log {
+      max-height: 112px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chat-bubble {
+      font-size: 11px;
+      line-height: 1.4;
+      margin-bottom: 4px;
+      max-width: 100%;
+    }
+
+    .chat-bubble.me {
+      text-align: right;
+    }
+
+    .chat-bubble.me span {
+      display: inline-block;
+      padding: 6px 9px;
+      border-radius: 14px 14px 2px 14px;
+      background: #dcf7ee;
+      color: #063931;
+    }
+
+    .chat-bubble.ai span {
+      display: inline-block;
+      padding: 6px 9px;
+      border-radius: 14px 14px 14px 2px;
+      background: #edf3f1;
+      color: #092624;
+    }
+
+    .chat-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid #dce7e2;
+      padding: 6px 10px;
+      font-size: 11px;
+      outline: none;
+    }
+
+    .chat-input-row input:focus {
+      border-color: var(--opay-green);
+      box-shadow: 0 0 0 1px rgba(0, 184, 124, 0.3);
+    }
+
+    .chat-input-row button {
+      border-radius: 999px;
+      border: none;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--opay-green);
+      color: #02110f;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #021514;
+      color: #e7fffa;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--opay-accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <section class="hero-copy">
+      <div class="badge">
+        <div class="badge-dot"></div>
+        <span>BizLedger AI · Built for OPay merchants</span>
+      </div>
+      <h1>
+        Turn every OPay payment<br />into a live <span>business brain</span>.
+      </h1>
+      <p class="hero-lede">
+        A modern, OPay‑native ledger that records school and SME transactions automatically,
+        sends digital receipts in seconds, and answers “How is my business doing?”
+        through a conversational AI.
+      </p>
+      <div class="hero-points">
+        <div class="pill"><div class="pill-dot"></div> Auto‑ledger from OPay account</div>
+        <div class="pill"><div class="pill-dot"></div> AI chat for real‑time insights</div>
+        <div class="pill"><div class="pill-dot"></div> Digital receipts for every customer</div>
+      </div>
+      <div class="hero-cta-row">
+        <button class="btn-primary" id="demoScroll">
+          Try interactive demo
+          <span>↓</span>
+        </button>
+        <button class="btn-ghost" id="printDemo">
+          <span>🧾</span>
+          Print sample receipt
+        </button>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <strong>+80%</strong>
+          Faster fee reconciliation for schools.
+        </div>
+        <div class="hero-metric">
+          <strong>24/7</strong>
+          AI answers to “How is my business doing?”.
+        </div>
+        <div class="hero-metric">
+          <strong>Zero paper</strong>
+          Digital receipts and searchable history.
+        </div>
+      </div>
+    </section>
+
+    <aside class="phone-shell" id="phone">
+      <div class="notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <div class="status-pill">
+            <div class="dot-live"></div>
+            <span>Connected to OPay</span>
+          </div>
+          <span>BizLedger • 10:24</span>
+        </div>
+        <header class="app-header">
+          <div class="app-title">
+            <div class="app-logo">B</div>
+            <div>
+              <div class="app-name">BizLedger AI</div>
+              <div class="app-subtitle">Springfield High · Term 2</div>
+            </div>
+          </div>
+          <div class="avatar">VP</div>
+        </header>
+
+        <div class="segmented">
+          <button class="active" data-tab="overview">Overview</button>
+          <button data-tab="ledger">Ledger</button>
+          <button data-tab="sheet">Sheet</button>
+          <button data-tab="chat">Ask AI</button>
+        </div>
+
+        <div class="scroll-area" id="tab-overview">
+          <div class="card-balance">
+            <div class="card-balance-top">
+              <span>Today&apos;s inflow</span>
+              <span class="badge-outline">Term 2 · Fees</span>
+            </div>
+            <div class="card-balance-amount">₦842,500</div>
+            <div class="card-balance-foot">
+              <span>32 payments synced from OPay</span>
+              <div class="stat-pill">
+                ▲ <span>+18%</span>
+                vs yesterday
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button class="primary" id="btnCollect">
+              <span>➕</span> Collect payment
+            </button>
+            <button id="btnReceipt">
+              <span>🧾</span> View receipts
+            </button>
+          </div>
+
+          <div class="section-title">
+            <strong>Live fee collection</strong>
+            <span>Today · Top classes</span>
+          </div>
+
+          <div class="transaction-list" id="txList">
+            <div class="tx-item" data-name="Adeola Hassan" data-amount="125000" data-class="SS3" data-fee="WAEC & Tuition">
+              <div class="tx-main">
+                <div class="tx-avatar">AH</div>
+                <div class="tx-text">
+                  <strong>Adeola Hassan</strong>
+                  <div class="tx-meta">SS3 · WAEC &amp; Tuition</div>
+                </div>
+              </div>
+              <div class="tx-amount">
+                <div class="value">₦125,000</div>
+                <div class="tag">Synced · OPay</div>
+              </div>
+            </div>
+
+            <div class="tx-item" data-name="Emeka Obi" data-amount="65000" data-class="JSS2" data-fee="Tuition">
+              <div class="tx-main">
+                <div class="tx-avatar">EO</div>
+                <div class="tx-text">
+                  <strong>Emeka Obi</strong>
+                  <div class="tx-meta">JSS2 · Tuition</div>
+                </div>
+              </div>
+              <div class="tx-amount">
+                <div class="value">₦65,000</div>
+                <div class="tag">Synced · OPay</div>
+              </div>
+            </div>
+
+            <div class="tx-item" data-name="Zainab Musa" data-amount="42000" data-class="JSS1" data-fee="Transport">
+              <div class="tx-main">
+                <div class="tx-avatar">ZM</div>
+                <div class="tx-text">
+                  <strong>Zainab Musa</strong>
+                  <div class="tx-meta">JSS1 · Transport</div>
+                </div>
+              </div>
+              <div class="tx-amount">
+                <div class="value">₦42,000</div>
+                <div class="tag">Pending receipt</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <strong>Ask your business</strong>
+            <span>Tap "Ask AI" tab →</span>
+          </div>
+          <div class="chat-card">
+            <div class="chat-log" id="miniLog">
+              <div class="chat-bubble ai"><span>
+                Good morning. Term 2 fee collection is 64% complete.
+                SS3 has the highest completion rate, while JSS1 still has
+                ₦1.8m outstanding.
+              </span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-area" id="tab-ledger" style="display:none;">
+          <div class="section-title">
+            <strong>Smart ledger</strong>
+            <span>All synced OPay payments</span>
+          </div>
+          <div class="toolbar">
+            <button class="primary" id="btnFilter">
+              <span>🔍</span> Filter by class
+            </button>
+            <button id="btnExport">
+              <span>📤</span> Export summary
+            </button>
+          </div>
+          <div class="transaction-list" id="ledgerList"></div>
+        </div>
+
+        <div class="scroll-area" id="tab-sheet" style="display:none;">
+          <div class="section-title">
+            <strong>Smart Sheet · Term 2</strong>
+            <span>Auto-updated from BizLedger</span>
+          </div>
+          <div class="toolbar">
+            <button class="primary" id="btnSheetExport">
+              <span>📄</span> Download CSV
+            </button>
+            <button id="btnSheetView">
+              <span>👁️</span> Toggle compact view
+            </button>
+          </div>
+          <div style="overflow-x:auto; margin-top:6px;">
+            <table id="sheetTable" style="width:100%; border-collapse:collapse; font-size:10px; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 12px 26px rgba(0,0,0,0.05);">
+              <thead style="background:#e0f3ec; text-align:left;">
+                <tr>
+                  <th style="padding:6px 8px;">Account Key</th>
+                  <th style="padding:6px 8px;">Student</th>
+                  <th style="padding:6px 8px;">Class</th>
+                  <th style="padding:6px 8px;">Expected (₦)</th>
+                  <th style="padding:6px 8px;">Paid (₦)</th>
+                  <th style="padding:6px 8px;">Outstanding (₦)</th>
+                  <th style="padding:6px 8px;">Last payment</th>
+                  <th style="padding:6px 8px;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="sheetBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="scroll-area" id="tab-chat" style="display:none;">
+          <div class="section-title">
+            <strong>Ask BizLedger AI</strong>
+            <span>Try: "How did we do this week?"</span>
+          </div>
+          <div class="chat-card">
+            <div class="chat-log" id="chatLog">
+              <div class="chat-bubble ai"><span>
+                Hi Victor 👋🏾 I'm tracking Springfield High for Term 2.
+                Ask me anything about your fees, balances, or trends.
+              </span></div>
+            </div>
+            <div class="chat-input-row">
+              <input id="chatInput" placeholder="Ask me about your business..." />
+              <button id="chatSend">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast">
+    <div class="toast-dot"></div>
+    <span id="toastText">Sample receipt queued for print preview.</span>
+  </div>
+
+  <script>
+    // Smooth scroll hint
+    document.getElementById('demoScroll').addEventListener('click', () => {
+      const phone = document.getElementById('phone');
+      phone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Scroll inside the phone to explore the demo.');
+    });
+
+    // Tabs
+    const tabButtons = document.querySelectorAll('.segmented button');
+    const tabs = {
+      overview: document.getElementById('tab-overview'),
+      ledger: document.getElementById('tab-ledger'),
+      sheet: document.getElementById('tab-sheet'),
+      chat: document.getElementById('tab-chat'),
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.keys(tabs).forEach(key => {
+          tabs[key].style.display = key === tab ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Generate ledger view from transactions
+    const txItems = document.querySelectorAll('#txList .tx-item');
+    const ledgerList = document.getElementById('ledgerList');
+
+    function renderLedger(filterClass = null) {
+      ledgerList.innerHTML = '';
+      txItems.forEach((tx) => {
+        const cls = tx.dataset.class;
+        if (filterClass && cls !== filterClass) return;
+
+        const clone = tx.cloneNode(true);
+        const meta = clone.querySelector('.tx-meta');
+        meta.textContent += ' · Term 2';
+        ledgerList.appendChild(clone);
+      });
+
+      if (!ledgerList.children.length) {
+        const empty = document.createElement('div');
+        empty.style.fontSize = '11px';
+        empty.style.color = '#7a9494';
+        empty.style.padding = '10px 4px';
+        empty.textContent = 'No transactions match this filter yet.';
+        ledgerList.appendChild(empty);
+      }
+    }
+
+    renderLedger();
+
+    document.getElementById('btnFilter').addEventListener('click', () => {
+      const current = document.getElementById('btnFilter');
+      const mode = current.dataset.mode || 'all';
+      if (mode === 'all') {
+        renderLedger('SS3');
+        current.dataset.mode = 'ss3';
+        current.innerHTML = '<span>🔍</span> Filter: SS3 only';
+        showToast('Ledger filtered to SS3 payments.');
+      } else {
+        renderLedger();
+        current.dataset.mode = 'all';
+        current.innerHTML = '<span>🔍</span> Filter by class';
+        showToast('Filter cleared. Showing all classes.');
+      }
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      showToast('Exported Term 2 summary as CSV (demo).');
+    });
+
+    document.getElementById('btnCollect').addEventListener('click', () => {
+      showToast('Simulated: Launch OPay payment flow (demo).');
+    });
+
+    document.getElementById('btnReceipt').addEventListener('click', () => {
+      showToast('Open receipt history for all students (demo).');
+    });
+
+    // Clicking a transaction => print receipt
+    txItems.forEach((tx) => {
+      tx.addEventListener('click', () => {
+        const name = tx.dataset.name;
+        const amount = tx.dataset.amount;
+        const cls = tx.dataset.class;
+        const fee = tx.dataset.fee;
+        openReceiptWindow(name, amount, cls, fee);
+      });
+    });
+
+    function openReceiptWindow(name, amount, cls, fee) {
+      const win = window.open('', '_blank', 'width=400,height=600');
+      const html = `<!DOCTYPE html>
+      <html><head><title>BizLedger AI · Receipt</title>
+      <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 24px; background:#f4fbf8; }
+        .card { max-width: 360px; margin: 0 auto; background:#ffffff; border-radius: 16px; padding:20px 18px; box-shadow:0 18px 40px rgba(0,0,0,0.08); }
+        h2 { margin:0 0 4px; font-size:18px; }
+        .muted { color:#607a7a; font-size:11px; margin-bottom:12px; }
+        .row { display:flex; justify-content:space-between; margin:6px 0; font-size:12px; }
+        .amount { font-size:20px; font-weight:600; margin:12px 0 6px; }
+        .tag { display:inline-block; padding:3px 8px; border-radius:999px; font-size:10px; background:#e2f6ef; color:#0a5144; }
+        button { margin-top:16px; padding:9px 14px; border-radius:999px; border:none; background:#00b87c; color:#02110f; font-size:13px; cursor:pointer; }
+      </style>
+      </head><body>
+        <div class="card">
+          <h2>Springfield High School</h2>
+          <div class="muted">Digital receipt · BizLedger AI (OPay NICA 2026 demo)</div>
+          <div class="row"><span>Student</span><strong>${name}</strong></div>
+          <div class="row"><span>Class</span><strong>${cls}</strong></div>
+          <div class="row"><span>Fee item</span><strong>${fee}</strong></div>
+          <div class="amount">₦${Number(amount).toLocaleString('en-NG')}</div>
+          <div class="row"><span>Method</span><span>OPay wallet · Synced</span></div>
+          <div class="row"><span>Date</span><span>14 Jun 2026 · 10:24</span></div>
+          <div class="row"><span>Reference</span><span>BL-OPAY-DEMO-0426</span></div>
+          <div style="margin-top:10px; font-size:11px; color:#607a7a;">This receipt is generated automatically from the BizLedger AI demo and is not a live transaction.</div>
+          <button onclick="window.print()">Print receipt</button>
+        </div>
+      </body></html>`;
+      win.document.write(html);
+      win.document.close();
+    }
+
+    document.getElementById('printDemo').addEventListener('click', () => {
+      openReceiptWindow('Demo Student', 85000, 'JSS3', 'Tuition');
+    });
+
+    // Chat bot demo
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+    const chatLog = document.getElementById('chatLog');
+
+    function addBubble(role, text) {
+      const div = document.createElement('div');
+      div.className = 'chat-bubble ' + role;
+      const span = document.createElement('span');
+      span.textContent = text;
+      div.appendChild(span);
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function handleQuestion(q) {
+      const lower = q.toLowerCase();
+      if (lower.includes('this week')) {
+        return 'This week, you collected ₦3.4m across 128 payments. That is 12% higher than last week. SS3 and JSS2 drove most of the growth.';
+      }
+      if (lower.includes('who still owes') || lower.includes('outstanding')) {
+        return 'You currently have ₦2.3m outstanding. JSS1 has the highest unpaid balance, followed by SS2. I can list top 10 owing students if you want.';
+      }
+      if (lower.includes('profit')) {
+        return 'Based on recorded expenses, your estimated net position for Term 2 so far is ₦1.9m. Utilities and transport are your largest cost centres.';
+      }
+      if (lower.includes('trend') || lower.includes('doing')) {
+        return 'Overall, your fee collection trend is positive. You crossed 60% completion 5 days earlier than the previous term.';
+      }
+      return 'Here is a quick snapshot: inflow today is ₦842,500 from 32 payments, term completion is at 64%, and outstanding balance is ₦2.3m. Ask about “outstanding”, “this week”, or “profit” for more detail.';
+    }
+
+    function sendChat() {
+      const q = chatInput.value.trim();
+      if (!q) return;
+      addBubble('me', q);
+      chatInput.value = '';
+      setTimeout(() => {
+        const answer = handleQuestion(q);
+        addBubble('ai', answer);
+      }, 400);
+    }
+
+    chatSend.addEventListener('click', sendChat);
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendChat();
+      }
+    });
+
+    // Smart Sheet data model derived from tx list
+    const sheetRows = [
+      {
+        key: 'SCH-SS3-0001',
+        name: 'Adeola Hassan',
+        cls: 'SS3',
+        expected: 150000,
+        paid: 125000,
+        lastPayment: 'Today 10:18',
+      },
+      {
+        key: 'SCH-JSS2-0044',
+        name: 'Emeka Obi',
+        cls: 'JSS2',
+        expected: 65000,
+        paid: 65000,
+        lastPayment: 'Today 09:52',
+      },
+      {
+        key: 'SCH-JSS1-0112',
+        name: 'Zainab Musa',
+        cls: 'JSS1',
+        expected: 80000,
+        paid: 42000,
+        lastPayment: 'Yesterday 16:03',
+      },
+    ];
+
+    const sheetBody = document.getElementById('sheetBody');
+
+    function renderSheet(compact=false) {
+      sheetBody.innerHTML = '';
+      sheetRows.forEach((row) => {
+        const tr = document.createElement('tr');
+        const outstanding = Math.max(0, row.expected - row.paid);
+        const status = outstanding === 0 ? 'Up to date' : (outstanding <= row.expected * 0.25 ? 'Almost complete' : 'Overdue');
+        const cells = [
+          row.key,
+          row.name,
+          row.cls,
+          row.expected.toLocaleString('en-NG'),
+          row.paid.toLocaleString('en-NG'),
+          outstanding.toLocaleString('en-NG'),
+          row.lastPayment,
+          status,
+        ];
+        cells.forEach((val, idx) => {
+          const td = document.createElement('td');
+          td.style.padding = compact ? '4px 6px' : '6px 8px';
+          td.style.borderBottom = '1px solid #edf3f0';
+          if (idx === 7) {
+            td.style.fontWeight = '600';
+            td.style.color = status === 'Up to date' ? '#0a7b52' : (status === 'Almost complete' ? '#c27b1c' : '#b02121');
+          }
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+        sheetBody.appendChild(tr);
+      });
+    }
+
+    renderSheet();
+
+    // When a tx is clicked, update its sheet row paid amount (demo only)
+    txItems.forEach((tx) => {
+      tx.addEventListener('click', () => {
+        const name = tx.dataset.name;
+        const amount = Number(tx.dataset.amount);
+        const row = sheetRows.find(r => r.name === name);
+        if (row) {
+          row.paid = Math.min(row.expected, row.paid + amount * 0.1); // subtle bump for demo
+          renderSheet();
+        }
+      });
+    });
+
+    // CSV export
+    function exportSheetCSV() {
+      const headers = ['Account Key','Student','Class','Expected','Paid','Outstanding','Last payment','Status'];
+      const lines = [headers.join(',')];
+      sheetRows.forEach((row) => {
+        const outstanding = Math.max(0, row.expected - row.paid);
+        const status = outstanding === 0 ? 'Up to date' : (outstanding <= row.expected * 0.25 ? 'Almost complete' : 'Overdue');
+        lines.push([
+          row.key,
+          row.name,
+          row.cls,
+          row.expected,
+          row.paid,
+          outstanding,
+          row.lastPayment,
+          status,
+        ].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bizledger_smart_sheet_demo.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    const btnSheetExport = document.getElementById('btnSheetExport');
+    if (btnSheetExport) {
+      btnSheetExport.addEventListener('click', () => {
+        exportSheetCSV();
+        showToast('Smart Sheet CSV downloaded (demo).');
+      });
+    }
+
+    const btnSheetView = document.getElementById('btnSheetView');
+    let compactMode = false;
+    if (btnSheetView) {
+      btnSheetView.addEventListener('click', () => {
+        compactMode = !compactMode;
+        renderSheet(compactMode);
+        btnSheetView.innerHTML = compactMode ? '<span>👁️</span> Comfortable view' : '<span>👁️</span> Compact view';
+      });
+    }
+
+    // Toast helper
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
